@@ -59,7 +59,7 @@ Enter で録音を止めると、次の 3 ファイルが `memo/` にできま�
 
 ## なぜ AmiVoice か — 取引先名は「登録すれば当たる」
 
-前回の記事で、同じ合成音声 6 文を 23 の条件で文字起こしして比べました（[日本語 STT 12 エンジン実測](https://zenn.dev/wisteriacorp/articles/wisteria-2abed5b30bd1)）。上位はこうです。
+前回の記事で、同じ合成音声 6 文を 23 の条件で文字起こしして比べました（[日本語 STT 13 エンジン実測](https://zenn.dev/wisteriacorp/articles/wisteria-2abed5b30bd1)。公開後に Gemini Live を足したので、いまは 25 条件です）。23 条件の時点の上位はこうです。
 
 | エンジン（条件） | CER | 固有名詞 | 応答/文 |
 |---|---|---|---|
@@ -162,7 +162,7 @@ if words:
     d += " profileWords=" + quote(pw, safe="")  # ← これを忘れると黙って無視される
 ```
 
-2. **ログ保存なし（`loggingOptOut=True`）は、私の契約では「認証不正」**になりました。エラー文がキーの誤りに見えるので、キーを疑って時間を使いました
+2. **ログ保存なし（`loggingOptOut=True`）は、私の契約では「認証不正」になりました**。エラー文がキーの誤りに見えるので、キーを疑って時間を使いました
 3. **API キーはマイページ「接続情報 → 共通接続情報」の長い方**です。8 桁のサービス ID を入れても動きません。環境変数に入れるときは末尾の改行にも注意してください（コードでは `.strip()` しています）
 
 ## 限界と次にやること
@@ -187,5 +187,5 @@ python -m pytest -q          # 7 件
 
 ---
 
-- 前回: [日本語 STT 12 エンジン実測 — AmiVoice・Google・Deepgram・Whisper を同じ音声で比べた](https://zenn.dev/wisteriacorp/articles/wisteria-2abed5b30bd1)
+- 前回: [日本語 STT 13 エンジン実測 — AmiVoice・Google・Whisper・Gemini Live を同じ音声で比べた](https://zenn.dev/wisteriacorp/articles/wisteria-2abed5b30bd1)
 - 関連: [個人 AI 基盤の設計 — ローカル LLM とクラウド LLM の使い分け・監視・失敗学](https://zenn.dev/wisteriacorp/articles/wisteria-47f423fb1c16)
