@@ -70,7 +70,7 @@ KTSラボから金曜に請求書が届く予定です。金額は四十五万�
 （ほか 3 文）
 ```
 
-LLM はすべてtemperature 0・JSON 出力指定で、プロンプトも同じです。基準日と「週は月曜始まり」を渡しています。採点スクリプトは公開しています（`samples/compare_llm.py`・https://github.com/Wisteria-Corp/voicememo-amivoice ）。
+LLM はすべて temperature 0・JSON 出力指定で、プロンプトも同じです。基準日と「週は月曜始まり」を渡しています。採点スクリプトは公開しています（`samples/compare_llm.py`・https://github.com/Wisteria-Corp/voicememo-amivoice ）。
 
 ### 結果
 
