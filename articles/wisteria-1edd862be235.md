@@ -36,10 +36,10 @@ published: true
 
 電力計は付けていないので、電力は公称値です。AL0 自体は以前の記事で自前のフルノードにつないだもので、ハッシュレートは 3 台で 10 分平均 1,159.6 GH/s でした（[AL0 を自前 Alephium フルノードにつなぐ](https://zenn.dev/wisteriacorp/articles/wisteria-96d7811340d7)）。
 
-温湿度のログは、API の応答をそのまま 1 行ずつ残しています（実際の 1 行から 2 台分を抜粋）。
+温湿度のログは、API の応答をそのまま 1 行ずつ残しています（実際の 1 行から 2 台分を抜粋。時刻は UTC 表記に直しています）。
 
 ```json
-{"ts": "2026-11-20T03:00:14+09:00", "devices": [
+{"ts": "2026-11-19T18:00:14Z", "devices": [
   {"name": "書斎の温湿度計Pro", "type": "MeterPro", "status": {"temperature": 26.8, "humidity": 23}},
   {"name": "ベランダの防水温湿度計", "type": "WoIOSensor", "status": {"temperature": 11, "humidity": 48}}
 ]}
@@ -72,7 +72,7 @@ Pool 2 も自前のプールに書き換えて再起動すると、すぐに接�
 def rig_floor() -> int:
     """暖房期間（heating_mode_until まで）は heating_rigs を下限にし、1 台へ戻す提案を出さない。"""
     until = str(CFG.get("heating_mode_until") or "")
-    if until and datetime.now(JST).strftime("%Y-%m-%d") <= until:
+    if until and datetime.now(TZ).strftime("%Y-%m-%d") <= until:
         return max(1, int(CFG.get("heating_rigs") or 1))
     return 1
 ```
